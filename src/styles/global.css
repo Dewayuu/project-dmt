@@ -54,6 +54,17 @@ nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--sun)}
 .unit.star p{color:#CFD6F5}.unit.star .price small{color:var(--ice)}
 .unit.star h3{font:400 clamp(2rem,4vw,2.9rem)/1 var(--display);text-transform:uppercase}
 .badge{align-self:start;background:var(--sun);color:var(--ink);font-weight:700;font-size:.8rem;padding:.25rem .75rem;border-radius:999px}
+/* daftar game */
+.unit-info,.unit-buy{display:flex;flex-direction:column;gap:10px}
+.unit-buy{flex:1}
+.games{border-bottom:0;border-top:1px dashed var(--line);padding:4px 0 0;font-size:.9rem}
+.games summary{padding:8px 28px 8px 0;color:var(--accent)}
+.games summary::after{top:2px}
+.games ul{margin:4px 0 0;padding-left:1.1rem;columns:11rem;column-gap:20px;color:var(--muted)}
+.games li{break-inside:avoid;margin-bottom:3px}
+.unit.star .games{border-top-color:rgba(143,184,238,.35)}
+.unit.star .games summary,.unit.star .games summary::after{color:var(--sun)}
+.unit.star .games ul{color:#CFD6F5}
 /* harga */
 .tbl{width:100%;border-collapse:collapse;background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
 .scroll{overflow-x:auto}

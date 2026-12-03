@@ -11,6 +11,46 @@ const testimonials = [
   { name: 'Nama pelanggan', context: 'Sewa PS4 HEN Slim', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
   { name: 'Nama pelanggan', context: 'Sewa Playbox PS3', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
 ];
+
+const gamesPS4 = [
+  'Naruto Storm 4', 'FC 26', 'MotoGP 24', 'Resident Evil 4',
+  'GTA V', 'RDR2', 'PES 21 Bitbox Patch 26', 'Demon Slayer', 'COD Warzone 2',
+  'Mortal Kombat 11', 'Tekken 7', 'CTR', 'Dragon Ball atau It Takes Two',
+];
+
+const gamesPS3 = [
+  'eFootball 2025', 'God of War 3', 'Need for Speed Rivals', 'Resident Evil 6',
+  'Batman: Arkham Origins Blackgate', 'Ace Combat Assault Horizon', 'Assassin’s Creed Rogue',
+  'Battlefield Hardline', 'Injustice: Gods Among Us', 'Call of Duty Black Ops 3',
+  'FIFA Street', 'The Sims 3', 'Sonic Adventure 2', 'Tekken 6', 'Call of Duty: Advanced Warfare',
+  'Watch Dogs', 'Grand Theft Auto V', 'Angry Birds Trilogy', 'Dragon Ball Xenoverse',
+  'FIFA 20', 'MotoGP 15 Season 2018', 'The Evil Within', 'Sniper Elite 3',
+  'Resident Evil 5 Gold Edition', 'Need for Speed Most Wanted', 'Persona 4 Arena Ultimax',
+  'Kamen Rider Battride War Sousei Memorial', 'Minecraft: PlayStation 3 Edition',
+  'Naruto Shippuden: Ultimate Ninja Storm Revolution',
+];
+
+const unitList = [
+  { name: 'Playbox PS4', star: true, p24: 115000, p48: 210000, games: gamesPS4,
+    desc: 'PS4 dalam koper portabel dengan monitor terpasang. Buka, nyalakan, main. Cocok untuk kos, camping, dan acara kumpul.',
+    inc: 'Isi paket: monitor, 2 stik PS4, kabel power, koleksi game.',
+    wa: 'Halo RENTALEK, apakah Playbox PS4 masih tersedia?' },
+  { name: 'PlayStation 4 HEN Slim', p24: 90000, games: gamesPS4,
+    desc: 'Konsol PS4 dengan banyak pilihan game. Sambungkan ke TV lewat HDMI.',
+    inc: 'Isi paket: 2 stik PS4, kabel HDMI, kabel power, koleksi game.',
+    wa: 'Halo RENTALEK, apakah PS4 HEN Slim masih tersedia?' },
+  { name: 'Playbox PS3', p24: 100000, games: gamesPS3,
+    desc: 'PS3 dengan monitor terpasang di dalam koper, tanpa perlu TV tambahan.',
+    inc: 'Isi paket: monitor, 2 stik PS3, kabel power, koleksi game.',
+    wa: 'Halo RENTALEK, apakah Playbox PS3 masih tersedia?' },
+  { name: 'PlayStation 3 HEN Slim', p24: 55000, games: gamesPS3,
+    desc: 'Pilihan paling hemat untuk main bareng teman dengan game klasik.',
+    inc: 'Isi paket: 2 stik PS3, kabel HDMI, kabel power, koleksi game.',
+    wa: 'Halo RENTALEK, apakah PS3 HEN Slim masih tersedia?' },
+];
+
+// 115000 -> "Rp115.000"
+const rp = (n: number) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 ---
 <Layout
   title="Sewa PS4 & PS3 Denpasar, Bisa Diantar | RENTALEK"
@@ -48,30 +88,35 @@ const testimonials = [
 </div>
 
 <section id="unit">
-<div class="wrap">
-<h2>Pilih unit</h2>
-<p class="lead">Semua unit termasuk 2 stik, kabel, dan koleksi game. Tanyakan admin untuk daftar game terbaru.</p>
-<div class="units">
-<article class="unit star">
-<div style="display:flex;flex-direction:column;gap:12px">
-<span class="badge">Paling laris</span>
-<h3>Playbox PS4</h3>
-<p>PS4 dalam koper portabel dengan monitor terpasang. Buka, nyalakan, main. Cocok untuk kos, camping, dan acara kumpul.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<p class="inc">Isi paket: monitor, 2 stik PS4, kabel power, koleksi game.</p>
-<div class="price"><div><strong>Rp115.000</strong><small>per 24 jam · 2 hari Rp210.000</small></div>
-<a class="btn btn-sun btn-sm" data-wa="Halo RENTALEK, apakah Playbox PS4 masih tersedia?" href="#kontak">Cek ketersediaan</a></div>
-</div>
-</article>
-<article class="unit"><h3>PlayStation 4 HEN Slim</h3><p>Konsol PS4 dengan banyak pilihan game. Sambungkan ke TV lewat HDMI.</p><p class="inc">Isi paket: 2 stik PS4, kabel HDMI, kabel power, koleksi game.</p>
-<div class="price"><div><strong>Rp90.000</strong><small>per 24 jam</small></div><a class="btn btn-navy btn-sm" data-wa="Halo RENTALEK, apakah PS4 HEN Slim masih tersedia?" href="#kontak">Cek ketersediaan</a></div></article>
-<article class="unit"><h3>Playbox PS3</h3><p>PS3 dengan monitor terpasang di dalam koper, tanpa perlu TV tambahan.</p><p class="inc">Isi paket: monitor, 2 stik PS3, kabel power, koleksi game.</p>
-<div class="price"><div><strong>Rp100.000</strong><small>per 24 jam</small></div><a class="btn btn-navy btn-sm" data-wa="Halo RENTALEK, apakah Playbox PS3 masih tersedia?" href="#kontak">Cek ketersediaan</a></div></article>
-<article class="unit"><h3>PlayStation 3 HEN Slim</h3><p>Pilihan paling hemat untuk main bareng teman dengan game klasik.</p><p class="inc">Isi paket: 2 stik PS3, kabel HDMI, kabel power, koleksi game.</p>
-<div class="price"><div><strong>Rp55.000</strong><small>per 24 jam</small></div><a class="btn btn-navy btn-sm" data-wa="Halo RENTALEK, apakah PS3 HEN Slim masih tersedia?" href="#kontak">Cek ketersediaan</a></div></article>
-</div>
-</div>
+  <div class="wrap">
+    <h2>Pilih unit</h2>
+    <p class="lead">Semua unit termasuk 2 stik, kabel, dan koleksi game. Klik “Lihat daftar game” untuk melihat judul yang tersedia.</p>
+    <div class="units">
+      {unitList.map((u) => (
+        <article class:list={['unit', { star: u.star }]}>
+          <div class="unit-info">
+            {u.star && <span class="badge">Paling laris</span>}
+            <h3>{u.name}</h3>
+            <p>{u.desc}</p>
+          </div>
+          <div class="unit-buy">
+            <p class="inc">{u.inc}</p>
+            <details class="games">
+              <summary>Lihat daftar game ({u.games.length})</summary>
+              <ul>{u.games.map((g) => <li>{g}</li>)}</ul>
+            </details>
+            <div class="price">
+              <div>
+                <strong>{rp(u.p24)}</strong>
+                <small>per 24 jam{u.p48 ? ` · 2 hari ${rp(u.p48)}` : ''}</small>
+              </div>
+              <a class:list={['btn', 'btn-sm', u.star ? 'btn-sun' : 'btn-navy']} data-wa={u.wa} href="#kontak">Cek ketersediaan</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
 </section>
 
 <section id="harga" class="alt">
