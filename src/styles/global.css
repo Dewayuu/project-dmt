@@ -81,6 +81,14 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.5rem;color:var(--accent);transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+/* testimoni */
+.testi{background:var(--navy);color:#fff}
+.testi .lead{color:#CFD6F5}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0;padding:0;list-style:none}
+.quotes figure{margin:0;padding-left:20px;border-left:3px solid var(--sun)}
+.quotes blockquote{margin:0 0 14px;line-height:1.7}
+.quotes figcaption{font-size:.88rem;color:var(--ice)}
+.quotes figcaption b{display:block;color:#fff;font-size:.95rem}
 /* cta + footer */
 .cta{background:var(--navy);color:#fff;text-align:center}
 .cta p{color:#CFD6F5;margin:1rem auto 1.8rem;max-width:44ch}
@@ -90,7 +98,7 @@ footer a{color:var(--sun);text-decoration:none}footer a:hover{text-decoration:un
 @media(max-width:860px){
 nav{display:none}
 .hero .grid,.unit.star,.rules,ol.steps{grid-template-columns:1fr}
-.units,.usp{grid-template-columns:1fr}
+.units,.usp,.quotes{grid-template-columns:1fr}
 .facts{grid-template-columns:1fr 1fr}
 .facts div:nth-child(3){padding-left:0;border-left:0}
 .facts div:nth-child(n+3){border-top:1px solid rgba(143,184,238,.3)}

@@ -3,6 +3,14 @@ import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import logo from '../assets/logo.jpg';
 import units from '../assets/units.jpg';
+
+// Isi dengan testimoni ASLI pelanggan (kutipan chat WhatsApp / komentar Instagram).
+// Kosongkan array ini ([]) untuk menyembunyikan seluruh section testimoni.
+const testimonials = [
+  { name: 'Nama pelanggan', context: 'Sewa Playbox PS4', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
+  { name: 'Nama pelanggan', context: 'Sewa PS4 HEN Slim', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
+  { name: 'Nama pelanggan', context: 'Sewa Playbox PS3', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
+];
 ---
 <Layout
   title="Sewa PS4 & PS3 Denpasar, Bisa Diantar | RENTALEK"
@@ -11,7 +19,7 @@ import units from '../assets/units.jpg';
 <header>
 <div class="wrap">
 <a href="#atas" aria-label="RENTALEK, ke atas"><Image src={logo} alt="RENTALEK" width={131} height={34} /></a>
-<nav aria-label="Menu utama"><a href="#unit">Unit</a><a href="#harga">Harga</a><a href="#cara-sewa">Cara sewa</a><a href="#ketentuan">Ketentuan</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Menu utama"><a href="#unit">Unit</a><a href="#harga">Harga</a><a href="#cara-sewa">Cara sewa</a><a href="#ketentuan">Ketentuan</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a></nav>
 <a class="btn btn-sun btn-sm" data-wa="Halo RENTALEK, saya mau tanya sewa PS." href="#kontak">Chat WhatsApp</a>
 </div>
 </header>
@@ -127,7 +135,21 @@ import units from '../assets/units.jpg';
 </div>
 </section>
 
-<section id="faq" class="alt">
+{testimonials.length > 0 && (
+<section id="testimoni" class="testi">
+<div class="wrap">
+<h2>Kata pelanggan</h2>
+<p class="lead">Pengalaman mereka yang sudah menyewa di RENTALEK.</p>
+<ul class="quotes">
+{testimonials.map((t) => (
+<li><figure><blockquote>“{t.quote}”</blockquote><figcaption><b>{t.name}</b>{t.context}</figcaption></figure></li>
+))}
+</ul>
+</div>
+</section>
+)}
+
+<section id="faq">
 <div class="wrap" style="max-width:820px">
 <h2>Pertanyaan umum</h2>
 <details><summary>Apakah unit masih tersedia?</summary><p>Ketersediaan berubah setiap hari. Kirim tanggal dan unit yang kamu mau lewat WhatsApp, admin akan cek dan balas.</p></details>
