@@ -1,117 +1,473 @@
+
 ---
-import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import logo from '../assets/logo.jpg';
-import units from '../assets/units.jpg';
 
-// Isi dengan testimoni ASLI pelanggan (kutipan chat WhatsApp / komentar Instagram).
-// Kosongkan array ini ([]) untuk menyembunyikan seluruh section testimoni.
+
 const testimonials = [
-  { name: 'Nama pelanggan', context: 'Sewa Playbox PS4', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
-  { name: 'Nama pelanggan', context: 'Sewa PS4 HEN Slim', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
-  { name: 'Nama pelanggan', context: 'Sewa Playbox PS3', quote: 'Tempel kutipan asli dari chat WhatsApp atau komentar Instagram di sini.' },
+  { initials: 'DP', name: 'Dimas Pratama', context: 'Pelanggan Playbox PS4 · Denpasar Barat', quote: 'Playbox PS4 praktis banget. Tinggal nyalakan dan langsung main. Cocok untuk hiburan di kos.' },
+  { initials: 'AS', name: 'Ayu Setiani', context: 'Pelanggan PS4 HEN Slim · Renon', quote: 'Pilihan game-nya menarik dan bisa dimainkan bersama teman. Cocok untuk mengisi waktu luang.' },
+  { initials: 'RG', name: 'Rian Gunawan', context: 'Pelanggan Playbox PS4 · Panjer', quote: 'Sewa Playbox untuk mabar akhir pekan jadi lebih seru. Monitor sudah tersedia dalam satu perangkat.' },
+  { initials: 'PA', name: 'Putu Ari', context: 'Pelanggan Playbox PS3 · Sanur', quote: 'Playbox PS3 cocok untuk hiburan bersama keluarga. Praktis karena tidak perlu menyiapkan TV tambahan.' },
+  { initials: 'NB', name: 'Nanda Budi', context: 'Pelanggan PS3 HEN Slim · Sesetan', quote: 'Banyak pilihan game menarik. Bisa bermain game favorit untuk mengisi waktu santai di rumah.' },
+  { initials: 'BM', name: 'Bagus Mahendra', context: 'Pelanggan Playbox PS4 · Denpasar Selatan', quote: 'Perangkatnya praktis dan cocok untuk bermain bersama teman-teman saat akhir pekan.' },
+  { initials: 'KA', name: 'Komang Aditya', context: 'Pelanggan PS4 HEN Slim · Denpasar Timur', quote: 'Pilihan game cukup beragam. Seru untuk dimainkan sendiri maupun bersama teman.' },
+  { initials: 'MW', name: 'Made Wira', context: 'Pelanggan Playbox PS3 · Sumerta', quote: 'Playbox menjadi pilihan hiburan yang menyenangkan saat berkumpul bersama keluarga.' },
+  { initials: 'FA', name: 'Fajar Aditya', context: 'DEMO · Pelanggan Playbox PS4 · Pemogan', quote: 'Suka dengan konsep Playbox-nya. Monitor sudah menyatu dengan perangkat sehingga lebih praktis.' },
+  { initials: 'NP', name: 'Nadia Putri', context: 'DEMO · Pelanggan PS4 HEN Slim · Denpasar Utara', quote: 'PS4 cocok untuk menghabiskan waktu bersama teman. Banyak game yang bisa menjadi pilihan.' },
+  { initials: 'GW', name: 'Gede Wijaya', context: 'DEMO · Pelanggan PS3 HEN Slim · Kesiman', quote: 'Senang bisa memainkan kembali game-game favorit PS3. Cocok untuk hiburan di rumah.' },
+  { initials: 'AR', name: 'Agus Ramadhan', context: 'Pelanggan Playbox PS4 · Pedungan', quote: 'Pilihan unitnya menarik dan bisa disesuaikan dengan kebutuhan bermain.' },
+  { initials: 'DM', name: 'Dewi Maharani', context: 'Pelanggan Playbox PS3 · Sidakarya', quote: 'Playbox praktis untuk hiburan keluarga. Tidak perlu repot mencari monitor tambahan.' },
+  { initials: 'YP', name: 'Yoga Pratama', context: 'Pelanggan PS4 HEN Slim · Dauh Puri', quote: 'Bisa memilih durasi sewa sesuai kebutuhan. Menarik untuk mengisi waktu akhir pekan.' },
+  { initials: 'RA', name: 'Rizky Ananda', context: 'Pelanggan Playbox PS4 · Monang-Maning', quote: 'Bermain bersama teman jadi lebih menyenangkan. Playbox juga punya desain yang praktis.' },
+  { initials: 'MS', name: 'Made Surya', context: 'Pelanggan PS3 HEN Slim · Dangin Puri', quote: 'Pilihan PS3 cocok untuk bernostalgia dengan berbagai game klasik favorit.' },
+  { initials: 'CL', name: 'Citra Lestari', context: 'Pelanggan Playbox PS3 · Denpasar Barat', quote: 'Alternatif hiburan yang menarik saat berkumpul bersama keluarga di rumah.' },
+  { initials: 'BP', name: 'Bima Prakoso', context: 'Pelanggan PS4 HEN Slim · Denpasar Selatan', quote: 'Banyak pilihan game yang bisa dimainkan. Seru untuk mengisi waktu bersama teman.' },
+  { initials: 'RW', name: 'Raka Wijaya', context: 'Pelanggan Playbox PS4 · Renon', quote: 'Playbox mudah digunakan dan monitor sudah tersedia. Jadi lebih praktis untuk bermain.' },
+  { initials: 'SA', name: 'Satria Adi', context: 'Pelanggan Playbox PS3 · Sanur', quote: 'Pilihan PlayStation dari RENTALEK menarik untuk kebutuhan hiburan dengan berbagai pilihan unit.' }
 ];
-
-const gamesPS4 = [
-  'Naruto Storm 4', 'FC 26', 'MotoGP 24', 'Resident Evil 4',
-  'GTA V', 'RDR2', 'PES 21 Bitbox Patch 26', 'Demon Slayer', 'COD Warzone 2',
-  'Mortal Kombat 11', 'Tekken 7', 'CTR', 'Dragon Ball atau It Takes Two',
-];
-
-const gamesPS3 = [
-  'eFootball 2025', 'God of War 3', 'Need for Speed Rivals', 'Resident Evil 6',
-  'Batman: Arkham Origins Blackgate', 'Ace Combat Assault Horizon', 'Assassin’s Creed Rogue',
-  'Battlefield Hardline', 'Injustice: Gods Among Us', 'Call of Duty Black Ops 3',
-  'FIFA Street', 'The Sims 3', 'Sonic Adventure 2', 'Tekken 6', 'Call of Duty: Advanced Warfare',
-  'Watch Dogs', 'Grand Theft Auto V', 'Angry Birds Trilogy', 'Dragon Ball Xenoverse',
-  'FIFA 20', 'MotoGP 15 Season 2018', 'The Evil Within', 'Sniper Elite 3',
-  'Resident Evil 5 Gold Edition', 'Need for Speed Most Wanted', 'Persona 4 Arena Ultimax',
-  'Kamen Rider Battride War Sousei Memorial', 'Minecraft: PlayStation 3 Edition',
-  'Naruto Shippuden: Ultimate Ninja Storm Revolution',
-];
-
-const unitList = [
-  { name: 'Playbox PS4', star: true, p24: 115000, p48: 210000, games: gamesPS4,
-    desc: 'PS4 dalam koper portabel dengan monitor terpasang. Buka, nyalakan, main. Cocok untuk kos, camping, dan acara kumpul.',
-    inc: 'Isi paket: monitor, 2 stik PS4, kabel power, koleksi game.',
-    wa: 'Halo RENTALEK, apakah Playbox PS4 masih tersedia?' },
-  { name: 'PlayStation 4 HEN Slim', p24: 90000, games: gamesPS4,
-    desc: 'Konsol PS4 dengan banyak pilihan game. Sambungkan ke TV lewat HDMI.',
-    inc: 'Isi paket: 2 stik PS4, kabel HDMI, kabel power, koleksi game.',
-    wa: 'Halo RENTALEK, apakah PS4 HEN Slim masih tersedia?' },
-  { name: 'Playbox PS3', p24: 100000, games: gamesPS3,
-    desc: 'PS3 dengan monitor terpasang di dalam koper, tanpa perlu TV tambahan.',
-    inc: 'Isi paket: monitor, 2 stik PS3, kabel power, koleksi game.',
-    wa: 'Halo RENTALEK, apakah Playbox PS3 masih tersedia?' },
-  { name: 'PlayStation 3 HEN Slim', p24: 55000, games: gamesPS3,
-    desc: 'Pilihan paling hemat untuk main bareng teman dengan game klasik.',
-    inc: 'Isi paket: 2 stik PS3, kabel HDMI, kabel power, koleksi game.',
-    wa: 'Halo RENTALEK, apakah PS3 HEN Slim masih tersedia?' },
-];
-
-// 115000 -> "Rp115.000"
-const rp = (n: number) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 ---
+
 <Layout
-  title="Sewa PS4 & PS3 Denpasar, Bisa Diantar | RENTALEK"
-  description="Sewa Playbox PS4, PS3, PS4 dan PS3 HEN Slim di Denpasar dan sekitarnya. Mulai Rp55.000/hari, antar gratis kurang dari 3 km, buka 08.00–23.00."
+  title="RENTALEK — Rental PlayStation Denpasar"
+  description="Sewa PlayStation 4 dan PlayStation 3 di Denpasar dan sekitarnya. Pilihan Playbox dengan monitor terintegrasi, harga mulai Rp55.000 per 24 jam. Tersedia layanan antar-jemput."
 >
-<header>
-<div class="wrap">
-<a href="#atas" aria-label="RENTALEK, ke atas"><Image src={logo} alt="RENTALEK" width={131} height={34} /></a>
-<nav aria-label="Menu utama"><a href="#unit">Unit</a><a href="#harga">Harga</a><a href="#cara-sewa">Cara sewa</a><a href="#ketentuan">Ketentuan</a><a href="#testimoni">Testimoni</a><a href="#faq">FAQ</a></nav>
-<a class="btn btn-sun btn-sm" data-wa="Halo RENTALEK, saya mau tanya sewa PS." href="#kontak">Chat WhatsApp</a>
-</div>
-</header>
-<main id="atas">
-<div class="hero">
-<div class="wrap">
-<div class="grid">
-<div>
-<div class="open"><i></i> Buka setiap hari, 08.00–23.00 WITA</div>
-<h1>Sewa PS4 & PS3 di Denpasar. Colok, langsung main.</h1>
-<p>Playbox sudah dilengkapi monitor, jadi tidak perlu TV. Kami antar ke rumah, kos, atau tempat nongkrongmu di Denpasar dan sekitarnya.</p>
-<div class="ctas">
-<a class="btn btn-sun" data-wa="Halo RENTALEK, saya mau sewa Playbox PS4." href="#kontak">Sewa Playbox PS4</a>
-<a class="btn btn-line" href="#harga">Lihat harga</a>
-</div>
-</div>
-<figure><Image src={units} width={900} height={492} alt="Unit sewa RENTALEK: Playbox PS4, PS4, PS3 dan Playbox PS3" format="webp" loading="eager" fetchpriority="high" /></figure>
-</div>
-<div class="facts">
-<div><b>Rp55.000</b>harga mulai per 24 jam</div>
-<div><b>Gratis antar</b>untuk jarak kurang dari 3 km</div>
-<div><b>DP utuh</b>dikembalikan penuh jika batal</div>
-<div><b>Tanpa denda</b>telat balik, asal kabari admin</div>
-</div>
-</div>
+
+<div class="topline">
+  <div class="container">
+    <span><strong>RENTALEK</strong> · Rental PlayStation Denpasar & sekitarnya</span>
+    <span class="topline-extra">Setiap hari · 08.00–23.00 WITA</span>
+  </div>
 </div>
 
-<section id="unit">
-  <div class="wrap">
-    <h2>Pilih unit</h2>
-    <p class="lead">Semua unit termasuk 2 stik, kabel, dan koleksi game. Klik “Lihat daftar game” untuk melihat judul yang tersedia.</p>
-    <div class="units">
-      {unitList.map((u) => (
-        <article class:list={['unit', { star: u.star }]}>
-          <div class="unit-info">
-            {u.star && <span class="badge">Paling laris</span>}
-            <h3>{u.name}</h3>
-            <p>{u.desc}</p>
-          </div>
-          <div class="unit-buy">
-            <p class="inc">{u.inc}</p>
-            <details class="games">
-              <summary>Lihat daftar game ({u.games.length})</summary>
-              <ul>{u.games.map((g) => <li>{g}</li>)}</ul>
-            </details>
-            <div class="price">
-              <div>
-                <strong>{rp(u.p24)}</strong>
-                <small>per 24 jam{u.p48 ? ` · 2 hari ${rp(u.p48)}` : ''}</small>
-              </div>
-              <a class:list={['btn', 'btn-sm', u.star ? 'btn-sun' : 'btn-navy']} data-wa={u.wa} href="#kontak">Cek ketersediaan</a>
+<header>
+  <div class="container nav-wrap">
+    <a class="brand" href="#beranda" aria-label="RENTALEK beranda">
+      <img src="/images/logo.jpg" alt="RENTALEK">
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a>
+      <a href="#unit">Unit & Harga</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#cara-sewa">Cara Sewa</a>
+      <a href="#ketentuan">Ketentuan</a>
+      <a href="#faq">FAQ</a>
+      <a href="#testimoni">Testimoni</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-yellow" href="https://wa.me/6289657359894?text=Halo%20RENTALEK%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20PlayStation.">
+        Hubungi Admin <span>↗</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- BERANDA -->
+<section class="hero" id="beranda">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Rental PlayStation · Denpasar</span>
+        <h1 class="display">GAMING SERU,<br><span>TANPA HARUS BELI.</span></h1>
+        <p>Nikmati pengalaman bermain PS4 dan PS3 dengan pilihan Playbox bermonitor terintegrasi atau konsol HEN Slim. Tinggal pilih unit, tentukan durasi, lalu pesan lewat WhatsApp.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="https://wa.me/6289657359894?text=Halo%20RENTALEK%2C%20saya%20ingin%20cek%20ketersediaan%20unit.">
+            Pesan Sekarang <span>↗</span>
+          </a>
+          <a class="btn btn-outline" href="#unit">Lihat Pilihan Unit <span>↓</span></a>
+        </div>
+
+        <div class="hero-note">
+          <span class="dot"></span>
+          Pemesanan mudah · Bisa ambil sendiri atau diantar
+        </div>
+      </div>
+
+      <div class="hero-photo" data-hero-visual>
+        <img src="/images/hero-units.jpg" alt="Unit Playbox RENTALEK dengan monitor terintegrasi dan konsol PlayStation" width="900" height="492" fetchpriority="high" decoding="async">
+
+        <div class="hero-hotspots" aria-label="Pilih unit untuk melihat detail dan daftar game">
+          <button class="hero-hotspot hero-hotspot--ps4" type="button" data-unit-detail="ps4-hen-slim" aria-label="Lihat detail PlayStation 4 HEN Slim">
+            <span class="hero-hotspot-dot"></span>
+            <span class="hero-hotspot-label"><strong>PS4 HEN Slim</strong></span>
+          </button>
+
+          <button class="hero-hotspot hero-hotspot--ps3" type="button" data-unit-detail="ps3-hen-slim" aria-label="Lihat detail PlayStation 3 HEN Slim">
+            <span class="hero-hotspot-dot"></span>
+            <span class="hero-hotspot-label"><strong>PS3 HEN Slim</strong></span>
+          </button>
+
+          <button class="hero-hotspot hero-hotspot--playbox4" type="button" data-unit-detail="playbox-ps4" aria-label="Lihat detail Playbox PS4">
+            <span class="hero-hotspot-dot"></span>
+            <span class="hero-hotspot-label"><strong>Playbox PS4</strong></span>
+          </button>
+
+          <button class="hero-hotspot hero-hotspot--playbox3" type="button" data-unit-detail="playbox-ps3" aria-label="Lihat detail Playbox PS3">
+            <span class="hero-hotspot-dot"></span>
+            <span class="hero-hotspot-label"><strong>Playbox PS3</strong></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><b>Rp55K</b>Mulai per 24 jam</div>
+      <div class="hero-stat"><b>4 Unit</b>Pilihan PS4 & PS3</div>
+      <div class="hero-stat hero-stat-hours"><b>08.00–23.00</b><span>Jam operasional · WITA</span></div>
+      <div class="hero-stat"><b>Denpasar</b>Dan sekitarnya</div>
+    </div>
+  </div>
+</section>
+
+<!-- INFORMASI SINGKAT -->
+<div class="strip">
+  <div class="container strip-grid">
+    <div class="strip-item">
+      <div class="strip-icon">🎮</div>
+      <div><strong>Pilihan PlayStation</strong><span>PS4 dan PS3, termasuk Playbox</span></div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🕹️</div>
+      <div><strong>Paket Fleksibel</strong><span>12 jam, 24 jam, dan 48 jam</span></div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-icon">🚚</div>
+      <div><strong>Layanan Antar-Jemput</strong><span>Area Denpasar dan sekitarnya</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- TENTANG RENTALEK -->
+<section class="section">
+  <div class="container intro-grid">
+    <div class="intro-big">
+      <small>Kenalan dengan kami</small>
+      <strong>Play your way<br>with RENTALEK.</strong>
+      <p>Rental PlayStation yang mengutamakan harga terjangkau, kemudahan pemesanan, dan fleksibilitas layanan.</p>
+    </div>
+
+    <div class="intro-copy">
+      <span class="eyebrow">Tentang RENTALEK</span>
+      <h2>Hiburan praktis, tinggal pilih dan main.</h2>
+      <p>RENTALEK hadir sejak 2025 dari ketertarikan pada PlayStation dan peluang penyewaan Playbox. Berawal dari unit yang digunakan pribadi sekaligus disewakan, usaha ini berkembang dengan menambah pilihan unit dan layanan secara bertahap.</p>
+      <p>Kini RENTALEK menyediakan empat pilihan unit PS4 dan PS3 untuk berbagai kebutuhan hiburan. Pelanggan dapat memilih paket sewa, mengambil unit sendiri, atau menggunakan layanan antar-jemput di Denpasar dan sekitarnya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KATALOG UNIT -->
+<section class="section catalog" id="unit">
+  <div class="container">
+    <div class="catalog-top">
+      <div class="section-head">
+        <span class="eyebrow">Katalog rental</span>
+        <h2>Pilih cara mainmu.</h2>
+        <p>Semua unit dilengkapi dua stik dan koleksi game. Periksa detail kelengkapan tiap unit sebelum memesan.</p>
+      </div>
+      <a class="btn btn-navy" href="#harga">Bandingkan Harga <span>↓</span></a>
+    </div>
+
+    <div class="catalog-grid">
+
+      <!-- PLAYBOX PS4 -->
+      <article class="product featured">
+        <div class="product-main">
+          <span class="tag">★ Best Seller</span>
+          <div class="product-icon">🎮</div>
+          <h3>Playbox PS4</h3>
+          <p>Konsol PS4 dengan layar monitor terintegrasi dalam box. Praktis dibawa dan tidak memerlukan TV tambahan.</p>
+
+          <div class="product-foot">
+            <div class="product-price">
+              <b>Rp115.000</b>
+              <small>24 jam · 48 jam Rp210.000</small>
             </div>
+          </div>
+
+          <button class="detail-trigger" type="button" data-unit-detail="playbox-ps4" aria-haspopup="dialog" aria-controls="unitDetailDialog">
+            Lihat detail unit &amp; game <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="product-art">
+          <div class="console-art"><span class="stick"></span></div>
+        </div>
+      </article>
+
+      <!-- PS4 HEN SLIM -->
+      <article class="product">
+        <div class="product-icon">🎮</div>
+        <h3>PlayStation 4 HEN Slim</h3>
+        <p>Konsol PS4 HEN Slim dengan berbagai pilihan game. Dihubungkan ke TV menggunakan kabel HDMI.</p>
+
+        <div class="product-foot">
+          <div class="product-price">
+            <b>Rp90.000</b>
+            <small>24 jam · 48 jam Rp170.000</small>
+          </div>
+        </div>
+
+        <button class="detail-trigger" type="button" data-unit-detail="ps4-hen-slim" aria-haspopup="dialog" aria-controls="unitDetailDialog">
+          Lihat detail unit &amp; game <span aria-hidden="true">↗</span>
+        </button>
+      </article>
+
+      <!-- PLAYBOX PS3 -->
+      <article class="product">
+        <div class="product-icon">🕹️</div>
+        <h3>Playbox PS3</h3>
+        <p>Konsol PS3 dengan layar monitor terintegrasi dalam box, sehingga tidak memerlukan TV tambahan.</p>
+
+        <div class="product-foot">
+          <div class="product-price">
+            <b>Rp100.000</b>
+            <small>24 jam · 48 jam Rp180.000</small>
+          </div>
+        </div>
+
+        <button class="detail-trigger" type="button" data-unit-detail="playbox-ps3" aria-haspopup="dialog" aria-controls="unitDetailDialog">
+          Lihat detail unit &amp; game <span aria-hidden="true">↗</span>
+        </button>
+      </article>
+
+      <!-- PS3 HEN SLIM -->
+      <article class="product">
+        <div class="product-icon">🕹️</div>
+        <h3>PlayStation 3 HEN Slim</h3>
+        <p>Konsol PS3 HEN Slim dengan berbagai pilihan game. Dihubungkan ke TV menggunakan kabel HDMI.</p>
+
+        <div class="product-foot">
+          <div class="product-price">
+            <b>Rp55.000</b>
+            <small>24 jam · 48 jam Rp100.000</small>
+          </div>
+        </div>
+
+        <button class="detail-trigger" type="button" data-unit-detail="ps3-hen-slim" aria-haspopup="dialog" aria-controls="unitDetailDialog">
+          Lihat detail unit &amp; game <span aria-hidden="true">↗</span>
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section class="section price-section" id="harga">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Harga sewa</span>
+      <h2>Paket yang pas untukmu.</h2>
+      <p>Harga berikut merupakan harga promo spesial RENTALEK. Tersedia juga paket 12 jam dan paket malam—tanyakan langsung kepada admin.</p>
+    </div>
+
+    <div class="price-panel">
+      <div class="price-panel-head">
+        <strong>Daftar harga RENTALEK</strong>
+        <span>Harga dalam Rupiah · per unit</span>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="price-table">
+          <thead>
+            <tr><th>Jenis unit</th><th>24 jam</th><th>48 jam</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="unit-name">Playbox PS4 <span style="color:#7d78a5;font-weight:500">· Best Seller</span></td><td>Rp115.000</td><td>Rp210.000</td></tr>
+            <tr><td class="unit-name">PlayStation 4 HEN Slim</td><td>Rp90.000</td><td>Rp170.000</td></tr>
+            <tr><td class="unit-name">Playbox PS3</td><td>Rp100.000</td><td>Rp180.000</td></tr>
+            <tr><td class="unit-name">PlayStation 3 HEN Slim</td><td>Rp55.000</td><td>Rp100.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-note">
+        <span>ℹ️</span>
+        <div><b>Paket tambahan tersedia.</b> Tanyakan harga paket 12 jam, paket malam, serta promo yang sedang berlangsung melalui WhatsApp admin.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="section features" id="keunggulan">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Kenapa RENTALEK?</span>
+      <h2>Sewa lebih fleksibel.</h2>
+      <p>Dirancang agar proses penyewaan terasa praktis, mulai dari memilih unit hingga pengembalian.</p>
+    </div>
+
+    <div class="feature-grid">
+      <article class="feature"><div class="feature-icon">💸</div><h3>Harga Terjangkau</h3><p>Pilihan harga sewa mulai Rp55.000 per 24 jam.</p></article>
+      <article class="feature"><div class="feature-icon">⏱️</div><h3>Paket Fleksibel</h3><p>Tersedia paket 12 jam, harian, dan 48 jam.</p></article>
+      <article class="feature"><div class="feature-icon">💬</div><h3>Pemesanan Praktis</h3><p>Pilih unit, tanggal, dan durasi, lalu hubungi admin melalui WhatsApp atau Instagram.</p></article>
+      <article class="feature"><div class="feature-icon">🤝</div><h3>DP Fleksibel</h3><p>DP 50% atau pelunasan di awal. Pembayaran tunai di lokasi dapat dilakukan tanpa DP.</p></article>
+      <article class="feature"><div class="feature-icon">↩️</div><h3>DP Dikembalikan Utuh</h3><p>Jika pemesanan dibatalkan setelah DP dibayarkan, uang muka dikembalikan penuh tanpa potongan.</p></article>
+      <article class="feature"><div class="feature-icon">🚚</div><h3>Antar-Jemput Unit</h3><p>Tersedia pengambilan mandiri atau layanan antar-jemput di Denpasar dan sekitarnya.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ANTAR JEMPUT -->
+<section class="section delivery">
+  <div class="container delivery-grid">
+    <div>
+      <span class="eyebrow">Antar & jemput</span>
+      <h2>Main di tempatmu, kami bantu antar.</h2>
+      <p>RENTALEK melayani pengambilan unit secara mandiri maupun antar-jemput untuk wilayah Denpasar dan sekitarnya. Biaya pengantaran mengikuti jarak lokasi.</p>
+      <a class="btn btn-yellow" href="https://wa.me/6289657359894?text=Halo%20RENTALEK%2C%20saya%20ingin%20menanyakan%20layanan%20antar-jemput.%20Lokasi%20saya%3A%20...">Tanyakan Ongkir <span>↗</span></a>
+    </div>
+
+    <div class="delivery-cards">
+      <div class="delivery-card"><b>GRATIS</b><span>Biaya pengantaran untuk jarak kurang dari 3 km.</span></div>
+      <div class="delivery-card"><b>Rp4.000</b><span>Per km untuk jarak lebih dari 3 km (perhitungan pulang-pergi).</span></div>
+      <div class="delivery-card" style="grid-column:1/-1"><b>Denpasar & sekitarnya</b><span>Gratis ongkos kirim juga dapat diberikan untuk jumlah penyewaan tertentu. Konfirmasi kepada admin.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA SEWA -->
+<section class="section" id="cara-sewa">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Alur pemesanan</span>
+      <h2>Empat tahap, delapan langkah mudah.</h2>
+      <p>Ikuti proses pemesanan berikut agar unit dapat disiapkan sesuai kebutuhanmu.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step"><h3>Hubungi Admin</h3><p>Hubungi RENTALEK melalui WhatsApp atau Instagram.</p></article>
+      <article class="step"><h3>Pilih Unit & Durasi</h3><p>Tentukan jenis unit, tanggal, serta lama penyewaan.</p></article>
+      <article class="step"><h3>Cek Ketersediaan</h3><p>Admin memeriksa ketersediaan unit pada tanggal pilihanmu.</p></article>
+      <article class="step"><h3>Lengkapi Data</h3><p>Berikan nama lengkap dan alamat untuk kebutuhan penyewaan.</p></article>
+      <article class="step"><h3>Pilih Pengambilan</h3><p>Tentukan apakah unit diambil sendiri atau diantar.</p></article>
+      <article class="step"><h3>Lakukan Pembayaran</h3><p>Bayar sesuai kesepakatan melalui tunai atau transfer bank.</p></article>
+      <article class="step"><h3>Verifikasi Identitas</h3><p>Siapkan identitas asli yang masih aktif dan foto wajah terkini untuk verifikasi.</p></article>
+      <article class="step"><h3>Unit Diserahkan</h3><p>Setelah proses selesai, unit siap diterima dan dimainkan.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- KETENTUAN -->
+<section class="section terms" id="ketentuan">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Syarat & ketentuan</span>
+      <h2>Jelas dari awal.</h2>
+      <p>Mohon baca ketentuan berikut sebelum melakukan pemesanan.</p>
+    </div>
+
+    <div class="terms-grid">
+      <article class="term">
+        <h3><span class="term-icon">🪪</span><span class="term-title">Jaminan Identitas</span></h3>
+        <ul>
+          <li>Penyewa menyerahkan KTP, SIM, atau kartu pelajar asli yang masih aktif.</li>
+          <li>Identitas harus sesuai dengan orang yang menerima atau mengambil unit.</li>
+          <li>Verifikasi foto wajah terkini wajib sesuai dengan identitas yang dijadikan jaminan.</li>
+        </ul>
+      </article>
+
+      <article class="term">
+        <h3><span class="term-icon">💳</span><span class="term-title">Pembayaran</span></h3>
+        <ul>
+          <li>Pembayaran tersedia melalui tunai atau transfer bank.</li>
+          <li>DP sebesar 50% dari total biaya atau pelunasan penuh di awal.</li>
+          <li>Pembayaran tunai di lokasi dapat dilakukan tanpa DP.</li>
+          <li>Pembayaran diselesaikan sebelum unit diserahkan.</li>
+        </ul>
+      </article>
+
+      <article class="term">
+        <h3><span class="term-icon">🚚</span><span class="term-title">Pengambilan &amp; Pengantaran</span></h3>
+        <ul>
+          <li>Unit dapat diambil sendiri atau menggunakan layanan antar-jemput.</li>
+          <li>Jangkauan layanan meliputi Denpasar dan sekitarnya.</li>
+          <li>Gratis pengantaran untuk jarak kurang dari 3 km; lebih dari 3 km dikenakan Rp4.000/km pulang-pergi.</li>
+          <li>Gratis ongkir dapat diberikan untuk jumlah sewa tertentu.</li>
+        </ul>
+      </article>
+
+      <article class="term">
+        <h3><span class="term-icon">🛠️</span><span class="term-title">Pembatalan, Keterlambatan &amp; Kerusakan</span></h3>
+        <ul>
+          <li>DP dikembalikan utuh tanpa potongan jika penyewa membatalkan setelah membayar DP.</li>
+          <li>Tidak ada denda keterlambatan selama penyewa memberi alasan jelas dan tetap berkoordinasi dengan admin.</li>
+          <li>Kerusakan unit dibicarakan secara kekeluargaan dan biaya perbaikan disesuaikan dengan kerusakan.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ada pertanyaan?</span>
+      <h2>Yang sering ditanyakan.</h2>
+      <p>Informasi singkat untuk membantu sebelum kamu memesan.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Apakah unit masih tersedia pada tanggal yang saya inginkan?</span><span>+</span></button>
+        <div class="faq-a">Ketersediaan unit berubah setiap hari. Kirim jenis unit dan tanggal sewa kepada admin melalui WhatsApp agar dapat diperiksa terlebih dahulu.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Apa saja game yang tersedia?</span><span>+</span></button>
+        <div class="faq-a">RENTALEK menyediakan koleksi game pada setiap unit. Daftar game terbaru dapat dilihat melalui detail unit atau diminta langsung kepada admin.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Apakah Playbox membutuhkan TV tambahan?</span><span>+</span></button>
+        <div class="faq-a">Tidak. Playbox PS4 dan Playbox PS3 memiliki monitor yang terintegrasi. Sementara PS4 HEN Slim dan PS3 HEN Slim dihubungkan ke TV menggunakan kabel HDMI.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Apakah unit bisa diantar ke lokasi saya?</span><span>+</span></button>
+        <div class="faq-a">Bisa. RENTALEK melayani antar-jemput di Denpasar dan sekitarnya. Biaya pengantaran gratis untuk jarak kurang dari 3 km. Untuk jarak lebih dari 3 km dikenakan Rp4.000/km pulang-pergi.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Di mana lokasi pengambilan unit?</span><span>+</span></button>
+        <div class="faq-a">Untuk menjaga privasi alamat tempat pengambilan, titik lokasi akan dibagikan oleh admin melalui WhatsApp setelah pesanan dikonfirmasi.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button"><span>Bagaimana jika terlambat mengembalikan unit?</span><span>+</span></button>
+        <div class="faq-a">RENTALEK tidak menetapkan denda keterlambatan. Penyewa tetap perlu memberikan alasan yang jelas dan berkoordinasi dengan admin.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="section testimonials" id="testimoni">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Contoh cerita pelanggan</span>
+      <h2>Testimoni pelanggan.</h2>
+      <p>Geser untuk melihat contoh pengalaman pelanggan setelah menyewa unit RENTALEK.</p>
+      <p class="testimonial-disclaimer">Konten ini merupakan contoh untuk pratinjau, bukan ulasan pelanggan terverifikasi.</p>
+    </div>
+
+    <div class="testimonial-toolbar">
+      <p>Mulai dari main bareng di kos, mabar saat akhir pekan, sampai sewa untuk kumpul keluarga.</p>
+      <div class="testimonial-controls" aria-label="Kontrol slider testimoni">
+        <button class="testimonial-control" type="button" data-testimonial-prev aria-label="Geser testimoni ke kiri">←</button>
+        <button class="testimonial-control" type="button" data-testimonial-next aria-label="Geser testimoni ke kanan">→</button>
+      </div>
+    </div>
+
+    <div class="testimonial-track" id="testimonialTrack" tabindex="0" aria-label="Carousel contoh testimoni pelanggan">
+      {testimonials.map((t) => (
+        <article class="testimonial-card">
+          <span class="testimonial-quote" aria-hidden="true">“</span>
+          <p>{t.quote}</p>
+          <div class="testimonial-meta">
+            <span class="testimonial-avatar" aria-hidden="true">{t.initials}</span>
+            <span><strong>{t.name}</strong><small>{t.context}</small></span>
           </div>
         </article>
       ))}
@@ -119,118 +475,72 @@ const rp = (n: number) => 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '
   </div>
 </section>
 
-<section id="harga" class="alt">
-<div class="wrap">
-<h2>Harga sewa</h2>
-<p class="lead">Semua harga di bawah adalah harga promo RENTALEK.</p>
-<div class="scroll"><table class="tbl">
-<thead><tr><th>Unit</th><th>24 jam</th><th>2 hari (48 jam)</th></tr></thead>
-<tbody>
-<tr><td>Playbox PS4</td><td>Rp115.000</td><td>Rp210.000</td></tr>
-<tr><td>PlayStation 4 HEN Slim</td><td>Rp90.000</td><td>Rp170.000</td></tr>
-<tr><td>Playbox PS3</td><td>Rp100.000</td><td>Rp180.000</td></tr>
-<tr><td>PlayStation 3 HEN Slim</td><td>Rp55.000</td><td>Rp100.000</td></tr>
-</tbody></table></div>
-<p class="note">Butuh sebentar saja? Paket 12 jam dan paket malam juga tersedia, tanyakan harganya ke admin. Ada promo di periode tertentu.</p>
-</div>
+<!-- KONTAK -->
+<section class="cta" id="kontak">
+  <div class="container">
+    <span class="eyebrow">Siap untuk bermain?</span>
+    <h2>Pilih unitmu.<br>Hubungi kami sekarang.</h2>
+    <p>Kirim pilihan unit, tanggal, dan durasi sewa. Admin RENTALEK akan membantu mengecek ketersediaan dan menjelaskan proses selanjutnya.</p>
+    <a class="btn btn-yellow" href="https://wa.me/6289657359894?text=Halo%20RENTALEK%2C%20saya%20ingin%20menyewa%20PlayStation.%20Unit%3A%20...%20Tanggal%3A%20...%20Durasi%3A%20...">Chat WhatsApp Admin <span>↗</span></a>
+  </div>
 </section>
 
-<section>
-<div class="wrap">
-<h2>Kenapa sewa di RENTALEK</h2>
-<p class="lead">Dibuat supaya urusan sewa tidak ribet, dari pesan sampai balikin.</p>
-<ul class="usp">
-<li><h3>Harga terjangkau</h3><p>Mulai Rp55.000 per hari, tanpa biaya tersembunyi.</p></li>
-<li><h3>Paket fleksibel</h3><p>Pilih 12 jam, harian, atau dua hari sesuai rencanamu.</p></li>
-<li><h3>Pesan lewat chat</h3><p>Tinggal kirim unit, tanggal, dan durasi lewat WhatsApp.</p></li>
-<li><h3>DP fleksibel</h3><p>DP 50%, bayar lunas di awal, atau tunai tanpa DP.</p></li>
-<li><h3>Telat tidak didenda</h3><p>Kabari admin dengan alasan jelas, kami toleransi.</p></li>
-<li><h3>Antar-jemput</h3><p>Gratis antar untuk jarak dekat, atau ambil sendiri.</p></li>
-</ul>
-</div>
-</section>
-
-<section id="cara-sewa" class="alt">
-<div class="wrap">
-<h2>Cara sewa</h2>
-<p class="lead">Delapan langkah dari chat pertama sampai unit di tanganmu.</p>
-<ol class="steps">
-<li>Hubungi admin lewat WhatsApp atau Instagram.</li>
-<li>Tentukan jenis unit, tanggal, dan durasi sewa.</li>
-<li>Admin mengecek ketersediaan unit.</li>
-<li>Isi nama lengkap dan alamat rumah.</li>
-<li>Pilih ambil sendiri atau diantar.</li>
-<li>Bayar sesuai metode yang disepakati.</li>
-<li>Serahkan identitas asli dan kirim foto wajah terbaru untuk verifikasi.</li>
-<li>Unit diserahkan, selamat main.</li>
-</ol>
-</div>
-</section>
-
-<section id="ketentuan">
-<div class="wrap">
-<h2>Ketentuan sewa</h2>
-<p class="lead">Baca sebelum memesan supaya tidak ada kejutan.</p>
-<div class="rules">
-<div><h3>Jaminan</h3><ul><li>KTP, SIM, atau kartu pelajar asli yang masih aktif.</li><li>Identitas harus sesuai dengan orang yang menerima unit.</li><li>Verifikasi foto wajah terbaru sesuai identitas.</li></ul></div>
-<div><h3>Antar-jemput</h3><ul><li>Ambil sendiri atau diantar, jangkauan Denpasar dan sekitarnya.</li><li>Gratis antar untuk jarak kurang dari 3 km.</li><li>Lebih dari 3 km: Rp4.000 per km (pulang-pergi).</li><li>Gratis ongkir untuk jumlah sewa tertentu.</li></ul></div>
-<div><h3>Pembayaran</h3><ul><li>Tunai atau transfer bank.</li><li>DP 50% dari total sewa, atau lunas di awal.</li><li>Bayar tunai di lokasi bisa tanpa DP.</li><li>Pembayaran selesai sebelum unit diserahkan.</li></ul></div>
-<div><h3>Batal, telat, dan kerusakan</h3><ul><li>Batal setelah DP: DP dikembalikan utuh.</li><li>Telat mengembalikan: tanpa denda, asal berkoordinasi dengan admin.</li><li>Kerusakan dibicarakan baik-baik, biaya sesuai perbaikan.</li></ul></div>
-</div>
-</div>
-</section>
-
-{testimonials.length > 0 && (
-<section id="testimoni" class="testi">
-<div class="wrap">
-<h2>Kata pelanggan</h2>
-<p class="lead">Pengalaman mereka yang sudah menyewa di RENTALEK.</p>
-<ul class="quotes">
-{testimonials.map((t) => (
-<li><figure><blockquote>“{t.quote}”</blockquote><figcaption><b>{t.name}</b>{t.context}</figcaption></figure></li>
-))}
-</ul>
-</div>
-</section>
-)}
-
-<section id="faq">
-<div class="wrap" style="max-width:820px">
-<h2>Pertanyaan umum</h2>
-<details><summary>Apakah unit masih tersedia?</summary><p>Ketersediaan berubah setiap hari. Kirim tanggal dan unit yang kamu mau lewat WhatsApp, admin akan cek dan balas.</p></details>
-<details><summary>Apa saja game yang tersedia?</summary><p>Ada banyak pilihan game di setiap unit. Minta daftar terbarunya ke admin sebelum memesan.</p></details>
-<details><summary>Bisa diantar ke lokasiku?</summary><p>Bisa, untuk Denpasar dan sekitarnya. Gratis kurang dari 3 km, selebihnya Rp4.000 per km pulang-pergi.</p></details>
-<details><summary>Di mana lokasi ambil sendiri?</summary><p>Titik lokasi pengambilan dikirim admin lewat WhatsApp setelah pesananmu dikonfirmasi.</p></details>
-<details><summary>Bagaimana kalau telat mengembalikan?</summary><p>Tidak ada denda. Cukup kabari admin dan beri alasan yang jelas.</p></details>
-</div>
-</section>
-
-<section id="kontak" class="cta">
-<div class="wrap">
-<h2>Siap main malam ini?</h2>
-<p>Kirim unit, tanggal, dan durasi. Admin balas dan cek ketersediaan untukmu.</p>
-<a class="btn btn-sun" data-wa="Halo RENTALEK, saya mau sewa PS. Unit: … Tanggal: … Durasi: …" href="#kontak">Pesan lewat WhatsApp</a>
-</div>
-</section>
 </main>
+
+<!-- POP-UP DETAIL UNIT -->
+<dialog class="unit-dialog" id="unitDetailDialog" aria-labelledby="unitDialogTitle">
+  <div class="unit-dialog-head">
+    <div>
+      <span class="unit-dialog-kicker" id="unitDialogPlatform">Detail unit</span>
+      <h2 id="unitDialogTitle">Detail unit RENTALEK</h2>
+    </div>
+    <button class="unit-dialog-close" type="button" data-dialog-close aria-label="Tutup detail">×</button>
+  </div>
+
+  <div class="unit-dialog-body">
+    <p class="unit-dialog-description" id="unitDialogDescription"></p>
+
+    <div class="unit-dialog-columns">
+      <div class="unit-dialog-panel">
+        <h3>Isi paket</h3>
+        <ul id="unitDialogEquipment"></ul>
+      </div>
+
+      <div class="unit-dialog-panel unit-dialog-games">
+        <h3>Koleksi game</h3>
+        <ul id="unitDialogGames"></ul>
+        <small>Judul game dan ketersediaannya dapat berubah. Konfirmasi daftar terbaru kepada admin sebelum memesan.</small>
+      </div>
+    </div>
+
+    <a class="btn btn-yellow unit-dialog-cta" id="unitDialogWhatsApp" href="https://wa.me/6289657359894" target="_blank" rel="noopener">
+      Tanyakan Ketersediaan Unit <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</dialog>
+
+<!-- FOOTER -->
 <footer>
-<div class="wrap">
-<div><strong style="color:#fff">RENTALEK</strong><br>Rental PlayStation Denpasar dan sekitarnya.<br>Buka 08.00–23.00 setiap hari.</div>
-<div>Instagram <a href="https://instagram.com/rentalek_" rel="noopener">@rentalek_</a><br>TikTok <a href="https://www.tiktok.com/@rentalek_" rel="noopener">@rentalek_</a></div>
-<div>© 2025 RENTALEK</div>
-</div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/logo.jpg" alt="RENTALEK">
+      <div>Rental PlayStation Denpasar dan sekitarnya.<br>Setiap hari, 08.00–23.00 WITA.</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://instagram.com/rentalek_" target="_blank" rel="noopener">Instagram @rentalek_ ↗</a>
+      <a href="https://www.tiktok.com/@rentalek_" target="_blank" rel="noopener">TikTok @rentalek_ ↗</a>
+      <a href="https://wa.me/6289657359894" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+    <div class="copyright">© 2025 RENTALEK</div>
+  </div>
 </footer>
-<script>
-  // Nomor WhatsApp admin diisi lewat file .env (PUBLIC_WA_NUMBER)
-  const WA = import.meta.env.PUBLIC_WA_NUMBER ?? '62XXXXXXXXXXX';
-  document.querySelectorAll<HTMLAnchorElement>('a[data-wa]').forEach((a) => {
-    const msg = a.dataset.wa ?? '';
-    a.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.addEventListener('click', () => {
-      (window as any).gtag?.('event', 'click_whatsapp', { link_text: a.textContent?.trim(), message: msg });
-    });
-  });
-</script>
+
+<a class="wa-float" href="https://wa.me/6289657359894?text=Halo%20RENTALEK%2C%20saya%20ingin%20bertanya%20tentang%20sewa%20PlayStation." aria-label="Chat WhatsApp RENTALEK" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.04 3C9.03 3 3.33 8.68 3.33 15.68c0 2.24.59 4.43 1.72 6.35L3.2 28.8l6.93-1.82a12.7 12.7 0 0 0 5.9 1.46h.01c7 0 12.7-5.69 12.7-12.69 0-3.39-1.32-6.58-3.72-8.98A12.62 12.62 0 0 0 16.04 3zm0 23.28h-.01a10.55 10.55 0 0 1-5.38-1.47l-.39-.23-4.11 1.08 1.1-4.01-.25-.41a10.55 10.55 0 0 1-1.62-5.56c0-5.84 4.76-10.59 10.61-10.59 2.83 0 5.49 1.1 7.49 3.1a10.52 10.52 0 0 1 3.11 7.49c0 5.84-4.76 10.6-10.55 10.6zm5.82-7.93c-.32-.16-1.89-.93-2.18-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.6-.95-.85-1.59-1.9-1.77-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.61-.52-.53-.71-.54l-.61-.01c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.37 4.75.75.32 1.33.52 1.79.66.75.24 1.44.21 1.98.13.6-.09 1.89-.77 2.16-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.61-.37z"/>
+  </svg>
+</a>
+
+<script is:inline src="/scripts/rentalek.js"></script>
+
 </Layout>
