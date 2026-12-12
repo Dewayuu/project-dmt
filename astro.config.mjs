@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   // Ganti dengan domain asli setelah deploy
-  site: 'https://rentalek.example.com',
+  site: 'https://rentalek.netlify.app',
   integrations: [sitemap()],
   compressHTML: true,
 });
